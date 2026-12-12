@@ -29,7 +29,8 @@ test : build
 	cargo test $(SCOPE) --no-default-features --features "urn" $(OUTPUT)
 	cargo test $(SCOPE) --no-default-features --features "serde" $(OUTPUT)
 	cargo test $(SCOPE) --no-default-features --features "geojson" $(OUTPUT)
-	cargo test $(SCOPE) --no-default-features --features "urn,serde,geojson" $(OUTPUT)
+	cargo test $(SCOPE) --no-default-features --features "elevation" $(OUTPUT)
+	cargo test $(SCOPE) --no-default-features --features "urn,serde,geojson,elevation" $(OUTPUT)
 
 coverage : build
 	cargo tarpaulin $(SCOPE)
