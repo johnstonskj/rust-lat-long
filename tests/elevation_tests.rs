@@ -152,5 +152,5 @@ fn test_coordinate_with_elevation_equality_and_ordering() {
     let large = Elevation::meters(10.0);
 
     assert!(small < large);
-    assert_eq!(small, Elevation::from(small));
+    assert_eq!(small, Elevation::meters(5.0));
 }

@@ -31,13 +31,13 @@ default = ["std"]
 alloc = []
 
 ## The default configuration, it uses the `std` library and includes the `serde`, `urn`, and `geojson` features.
-std = ["alloc", "ordered-float/std", "serde/std", "serde_json/std", "elevation", "urn"]
+std = ["alloc", "ordered-float/std", "serde?/std", "serde_json?/std", "elevation", "urn"]
 
 ## Serde support provides decoding of lat/long (and Coord) values as strings or as decimal values. 
-serde = ["serde_json/alloc", "ordered-float/serde", "url?/serde"]
+serde = ["dep:serde", "serde_json?/alloc", "ordered-float/serde", "url?/serde"]
 
 ## GeoJSON support provides encoding of Coord values as GeoJSON coordinates. 
-geojson = ["serde_json/alloc"]
+geojson = ["dep:serde_json", "serde_json/alloc"]
 
 # Add support for creating URN values in the `Url` struct.
 urn = ["url"]
@@ -48,7 +48,7 @@ elevation = ["uom"]
 [dependencies]
 document-features = "0.2"
 ordered-float = { version = "5.1", default-features = false }
-serde = { version = "1.0", default-features = false, features = ["derive"] }
+serde = { version = "1.0", default-features = false, features = ["derive"], optional = true }
 serde_json = { version = "1.0", default-features = false, optional = true }
 uom = { version = "0.38", default-features = false, features = [
     "autoconvert",

@@ -25,10 +25,8 @@ use core::{
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
+#[cfg(feature = "std")]
 use uom::si::{f64::Length, length::kilometer};
-
-#[cfg(feature = "geojson")]
-use crate::Angle;
 
 // ---------------------------------------------------------------------------
 // Public Types
@@ -374,17 +372,18 @@ impl Coordinate {
     ///
     /// ```rust
     /// use lat_long::{Coordinate, Latitude, Longitude};
+    /// use uom::si::length::kilometer;
     ///
     /// let white_house = Coordinate::new(
-    ///     Latitide::try_from(38.898),
-    ///     Longitude::try_from(-77.037)
+    ///     Latitude::try_from(38.898).unwrap(),
+    ///     Longitude::try_from(-77.037).unwrap(),
     /// );
     /// let eiffel_tower = Coordinate::new(
-    ///     Latitude::try_from(48.858),
-    ///     Longitude::try_from(2.294)
+    ///     Latitude::try_from(48.858).unwrap(),
+    ///     Longitude::try_from(2.294).unwrap(),
     /// );
     /// let distance = white_house.distance_to(&eiffel_tower);
-    /// assert_eq!(6161.6, distance.value);
+    /// assert!((distance.get::<kilometer>() - 6161.6).abs() < 1.0);
     /// ```
     ///
     /// # The Math
@@ -401,12 +400,13 @@ impl Coordinate {
     ///
     /// $$d = R \cdot c$$
     ///
+    #[cfg(feature = "std")]
     pub fn distance_to(&self, other: &Self) -> Length {
-        const R: f64 = 6371.0; // "average" radius of earth in meters.
+        const R: f64 = 6371.0; // "average" radius of earth in kilometers.
 
         let phi_1: f64 = self.latitude().as_float().to_radians();
         let lambda_1: f64 = self.longitude().as_float().to_radians();
-        let phi_2: f64 = other.longitude().as_float().to_radians();
+        let phi_2: f64 = other.latitude().as_float().to_radians();
         let lambda_2: f64 = other.longitude().as_float().to_radians();
 
         let delta_phi: f64 = phi_2 - phi_1;
@@ -447,7 +447,7 @@ impl Coordinate {
     pub fn compass_bearing_to(&self, other: &Self) -> f64 {
         let phi_1: f64 = self.latitude().as_float().to_radians();
         let lambda_1: f64 = self.longitude().as_float().to_radians();
-        let phi_2: f64 = other.longitude().as_float().to_radians();
+        let phi_2: f64 = other.latitude().as_float().to_radians();
         let lambda_2: f64 = other.longitude().as_float().to_radians();
 
         let delta_lambda: f64 = lambda_2 - lambda_1;
