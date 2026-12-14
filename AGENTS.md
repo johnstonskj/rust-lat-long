@@ -62,7 +62,7 @@ Trait-provided methods include: `degrees()`, `minutes()`, `seconds()`,
 
 Follow the existing module layout; one *primary* type per module.
 
-Tne `inner` module is `pub(crate)` only — never expose it publicly.
+The `inner` module is `pub(crate)` only — never expose it publicly.
 
 #### Annotations
 
